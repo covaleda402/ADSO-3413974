@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" agent="Antigravity G3-P2 Architect">
+  <diagram id="vista_despliegue_nuvora_g3_varC" name="Despliegue Ajustado Variante C (B3)">
+    <mxGraphModel dx="1620" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="830" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_g3" parent="1" style="text;html=1;strokeColor=#1E3A8A;fillColor=#DBEAFE;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=13;fontStyle=1;" value="NUVORA — ARQUITECTURA DE DESPLIEGUE AJUSTADA A VARIANTE C (G3-P2 · B3)&#xa;Evolucionado desde G2-P1/06 | 250 Usuarios · 60 Concurrentes · 3 Zonas San Pedro Plaza · 99,5 % Mensual · Trazabilidad 1:1 a B2" vertex="1">
+          <mxGeometry height="50" width="1520" x="40" y="20" as="geometry" />
+        </mxCell>
+
+        <!-- NODO 1: DISPOSITIVOS CLIENTES (EXCLUIDO EN B2 - PREEXISTENTE E2) -->
+        <mxCell id="node_cli" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#F8FAFC;strokeColor=#64748B;fontStyle=1;fontSize=11;size=15;" value="«device · 3 Zonas»&#xa;&lt;b&gt;Nodo 1: Dispositivos Clientes&lt;/b&gt;&#xa;(Zonas Norte, Central y Sur · Excluido E2 en B2)" vertex="1">
+          <mxGeometry height="450" width="330" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="art_pwa" parent="node_cli" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#2563EB;fontSize=10;" value="«artifact · B2: M7/M1»&lt;br&gt;&lt;b&gt;PWA Visitante (Browser 360-430 px)&lt;/b&gt;&lt;hr&gt;• 175 Visitantes piloto + catálogo anónimo&lt;br&gt;• Service Worker offline + JWT Bearer&lt;br&gt;• Matriz QR dinámica &amp; reloj 120 min (RN-02)&lt;br&gt;• WCAG 2.2 AA (Lighthouse &gt;= 90)" vertex="1">
+          <mxGeometry height="145" width="270" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="art_pos" parent="node_cli" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#2563EB;fontSize=10;" value="«artifact · B2: M7/CAP-01»&lt;br&gt;&lt;b&gt;Terminal POS Caja Web (3 Zonas)&lt;/b&gt;&lt;hr&gt;• 75 Cuentas operativas (rol LOCATARIO)&lt;br&gt;• Escáner Cámara html5-qrcode / USB HID&lt;br&gt;• Fallback Alfanumérico 8 car. (RNF-08)&lt;br&gt;• Mascaramiento PII en caja (POL-CON-03)" vertex="1">
+          <mxGeometry height="145" width="270" x="30" y="260" as="geometry" />
+        </mxCell>
+
+        <!-- NODO 2A: VPS PRODUCCION DIGITALOCEAN FT-HW-01 -->
+        <mxCell id="node_app" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontStyle=1;fontSize=11;size=15;" value="«executionEnvironment · B2: HW-01»&#xa;&lt;b&gt;Nodo 2A: VPS Producción (FT-HW-01 · NYC)&lt;/b&gt;&#xa;(Ubuntu 24.04 LTS · 4 vCPU, 8 GB RAM, 160 GB NVMe + Backup sem.)" vertex="1">
+          <mxGeometry height="450" width="420" x="510" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="art_nginx" parent="node_app" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontSize=10;" value="«artifact · B2: M8/HW-01»&lt;br&gt;&lt;b&gt;Reverse Proxy Nginx 1.24+ (BSD-2-Clause)&lt;/b&gt;&lt;hr&gt;• Terminación SSL/TLS 1.3 (Let's Encrypt ACME)&lt;br&gt;• Rate Limit 30 req/s (Ley 1273 / OWASP) + Gzip" vertex="1">
+          <mxGeometry height="95" width="360" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="art_backend" parent="node_app" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontSize=10;" value="«artifact · B2: M2..M6/M8»&lt;br&gt;&lt;b&gt;Docker: Backend NestJS 12 / Node 20 LTS (MIT)&lt;/b&gt;&lt;hr&gt;• Puerto interno TCP 3000 · 4 Capas Limpias (DIP)&lt;br&gt;• CanjeCuponFacade &amp; Strategy Descuentos (60 conc.)&lt;br&gt;• Token HMAC-SHA256 &amp; WebSockets WSS&lt;br&gt;• Política restart: always (&lt;= 5 s · FT-HW-01 #6)" vertex="1">
+          <mxGeometry height="125" width="360" x="30" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="art_redis" parent="node_app" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DC2626;fontSize=10;" value="«artifact · B2: M4 / HW-01»&lt;br&gt;&lt;b&gt;Docker: Caché Valkey / Redis &lt;= 7.2.4 (BSD-3)&lt;/b&gt;&lt;hr&gt;• Puerto interno TCP 6379 (512 MB · &lt; 5 ms catálogo 3 zonas)&lt;br&gt;• Etiqueta fija BSD-3 evitando licencia RSAL/AGPL &gt;= 7.4 (A4)" vertex="1">
+          <mxGeometry height="85" width="360" x="30" y="340" as="geometry" />
+        </mxCell>
+
+        <!-- NODO 3: PERSISTENCIA POSTGRES VPC & SPACES S3 FT-HW-02 -->
+        <mxCell id="node_db" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontStyle=1;fontSize=11;size=15;" value="«executionEnvironment · B2: HW-03 / HW-04»&#xa;&lt;b&gt;Nodo 3: Persistencia VPC &amp; S3 (FT-HW-02)&lt;/b&gt;&#xa;(Red Privada VPC · Sin exposición WAN puerto 5432)" vertex="1">
+          <mxGeometry height="450" width="420" x="1140" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="art_postgres" parent="node_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=10;" value="«artifact · B2: HW-03 / M2 / M6»&lt;br&gt;&lt;b&gt;Managed PostgreSQL 15+ VPC (2 vCPU / 4 GB / 60 GiB)&lt;/b&gt;&lt;hr&gt;• TCP 5432 + SSL nativo obligatorio (Solo desde Nodo 2A)&lt;br&gt;• 10 tablas / 64 col. 3FN + pgcrypto + max_connections &gt;= 97&lt;br&gt;• SELECT ... FOR UPDATE (RN-04) &amp; bitacora_canje inmutable" vertex="1">
+          <mxGeometry height="155" width="360" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="art_backup" parent="node_db" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B91C1C;fontSize=10;" value="«artifact · B2: HW-04 / OP-01»&lt;br&gt;&lt;b&gt;DigitalOcean Spaces S3 (250 GiB) + Cron 03:00 a. m.&lt;/b&gt;&lt;hr&gt;• Dump cifrado AES-256 diario · Retención rotativa 30 días&lt;br&gt;• RPO &lt;= 24 h / RTO &lt;= 4 h (POL-DIS-01/02) · 1 TB transf." vertex="1">
+          <mxGeometry height="130" width="360" x="30" y="275" as="geometry" />
+        </mxCell>
+
+        <!-- LEYENDA OPERATIVA -->
+        <mxCell id="legend_box" parent="1" style="html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#334155;align=left;verticalAlign=middle;fontSize=10;spacingLeft=10;" value="&lt;b&gt;Trazabilidad Nodos B3 ↔ Presupuesto B2 (Año 1 · Sin IVA):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Nodo 1:&lt;/b&gt; Dispositivos clientes (&lt;i&gt;Exclusión E2, $0 CAPEX&lt;/i&gt;).&lt;br&gt;• &lt;b&gt;Nodo 2A + 2B:&lt;/b&gt; VPS Prod + Staging (&lt;b&gt;HW-01/02&lt;/b&gt; = $3.916.800).&lt;br&gt;• &lt;b&gt;Nodo 3:&lt;/b&gt; PG VPC + Spaces S3 (&lt;b&gt;HW-03/04&lt;/b&gt; = $3.163.200).&lt;br&gt;• &lt;b&gt;Nodo 4:&lt;/b&gt; SaaS Resend/DNS/GitHub/Figma (&lt;b&gt;LIC-01..04&lt;/b&gt; = $1.820.680).&lt;br&gt;• &lt;b&gt;Transversal:&lt;/b&gt; M1..M10 + CAP-01 + OP-01 + IND-01/02." vertex="1">
+          <mxGeometry height="185" width="330" x="40" y="615" as="geometry" />
+        </mxCell>
+
+        <!-- NODO 4: SERVICIOS SAAS EXTERNOS & CI/CD (DEBAJO DE NODO 2A) -->
+        <mxCell id="node_saas" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#FEFCE8;strokeColor=#B45309;fontStyle=1;fontSize=11;size=15;" value="«cloudService · B2: LIC-01..04»&#xa;&lt;b&gt;Nodo 4: SaaS Mensajería, DNS &amp; DevOps&lt;/b&gt;&#xa;(FT-SW-02 + Herramientas Comerciales A4)" vertex="1">
+          <mxGeometry height="185" width="420" x="510" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="art_saas" parent="node_saas" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B45309;fontSize=10;" value="«artifact · B2: LIC-01..04»&lt;br&gt;&lt;b&gt;Resend Pro + Cloudflare DNS (.com) + GitHub Team + Figma Pro&lt;/b&gt;&lt;hr&gt;• Correo SMTP TLS 587 / API 443 (RF-03) · SPF/DKIM/DMARC 100 %&lt;br&gt;• Repo privado 3 asientos CI/CD + diseño UX/UI comercial" vertex="1">
+          <mxGeometry height="90" width="360" x="30" y="75" as="geometry" />
+        </mxCell>
+
+        <!-- NODO 2B: STAGING (DEBAJO DE NODO 3 - CERO CRUCES DE FLECHAS) -->
+        <mxCell id="node_stg" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#F0FDF4;strokeColor=#15803D;fontStyle=1;fontSize=11;size=15;" value="«executionEnvironment · B2: HW-02 / M9»&#xa;&lt;b&gt;Nodo 2B: VPS Staging QA &amp; Simulacros (FT-HW-01)&lt;/b&gt;&#xa;(2 vCPU, 4 GB RAM, 80 GB NVMe · Restauración mensual POL-DIS-02)" vertex="1">
+          <mxGeometry height="185" width="420" x="1140" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="art_stg" parent="node_stg" style="html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#15803D;fontSize=10;" value="«artifact · B2: HW-02 / OP-01»&lt;br&gt;&lt;b&gt;Ambiente Réplica QA + Runner k6 + Validación RTO &lt;= 4 h&lt;/b&gt;&lt;hr&gt;• Prueba carga 60 concurrentes p95 &lt;= 1,5 s · Simulación restore S3" vertex="1">
+          <mxGeometry height="90" width="360" x="30" y="75" as="geometry" />
+        </mxCell>
+
+        <!-- CONECTORES PLANOS SIN CRUCES -->
+        <mxCell id="e_cli_app" edge="1" parent="1" source="node_cli" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;endSize=10;html=1;strokeColor=#2563EB;strokeWidth=2.2;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="node_app" value="HTTPS 443 / TLS 1.3&#xa;WSS 443 (WebSockets)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_db" edge="1" parent="1" source="node_app" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;endSize=10;html=1;strokeColor=#B91C1C;strokeWidth=2.2;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="node_db" value="TCP 5432 / SSL Nativo&#xa;(Red Interna Privada VPC)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_saas" edge="1" parent="1" source="node_app" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;endSize=10;html=1;strokeColor=#B45309;strokeWidth=1.8;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node_saas" value="HTTPS 443 / SMTP TLS 587 (Resend)&#xa;SSH 22 / GitHub Actions Deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db_stg" edge="1" parent="1" source="node_db" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;endSize=10;html=1;strokeColor=#15803D;strokeWidth=1.8;dashed=1;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="node_stg" value="HTTPS 443 (S3 Restore Mensual)&#xa;Simulacro RTO &lt;= 4 h (POL-DIS-02)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_saas_stg" edge="1" parent="1" source="node_saas" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;endSize=10;html=1;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=10;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.55;entryX=0;entryY=0.55;" target="node_stg" value="SSH 22 / GitHub CI Runner&#xa;(Pruebas QA &amp; Carga k6)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
