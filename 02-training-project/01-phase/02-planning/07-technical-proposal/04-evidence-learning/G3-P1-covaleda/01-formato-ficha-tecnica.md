@@ -4,8 +4,8 @@
 **Programa:** Tecnología en Análisis y Desarrollo de Software (ADSO) · Ficha `3413974`  
 **Autor:** `@covaleda402`  
 **Actividad:** Guía 3 · Producto 1 (`G3-P1-covaleda`) · Competencia `220501094` (RAP `593060`)  
-**Variante Asignada / Aplicada:** *[Pendiente de confirmación por el instructor — Anexo A (`A`, `B`, `C` o `D`)]*  
-**Fecha de creación:** `2026-11-30` · **Versión:** `1.0`
+**Variante Asignada / Aplicada:** **Variante C** *(elegida según autorización del instructor: `250` usuarios totales, `60` concurrentes pico, `3` zonas/sedes operativas, `99,5 %` disponibilidad mensual, tope Año 1 `$110.000.000 COP`)*  
+**Fecha de actualización:** `2026-12-01` · **Versión:** `1.0`
 
 ---
 
@@ -16,8 +16,8 @@ Este formato propio de ficha técnica toma como base metodológica los lineamien
 ### Reglas de uso obligatorio en todas las fichas de `A2`
 1. **Neutralidad tecnológica:** No se exige marca ni modelo comercial como requisito en ninguna ficha, salvo compatibilidad técnica indispensable debidamente justificada en el Campo 08.
 2. **Características estrictamente medibles:** Cada fila del Campo 07 debe declarar obligatoriamente **Parámetro técnico**, **Valor mínimo o rango exigido**, **Unidad de medida** y **Método de verificación objetivo** (se prohíben adjetivos vagos como *"rápido"*, *"potente"*, *"amplio"* o *"suficiente"*).
-3. **Coherencia con la variante del Anexo A y G2:** Todas las cantidades, capacidades y métricas de disponibilidad/rendimiento deben trazarse a la **variante asignada/confirmada (Anexo A)** y a los nodos/componentes definidos en la entrega `G2-P1-covaleda` (`04-arquitectura-software`, `05-vista-componentes`, `06-vista-despliegue`).
-4. **Uso uniforme:** Toda ficha diligenciada en `02-fichas-tecnicas-diligenciadas.md` reproduce los **14 campos** de esta plantilla sin omitir ni renombrar secciones.
+3. **Coherencia con la variante del Anexo A y G2:** Todas las cantidades, capacidades y métricas de disponibilidad/rendimiento deben trazarse a la **Variante C (Anexo A)** y a los nodos/componentes definidos en la entrega `G2-P1-covaleda` (`04-arquitectura-software`, `05-vista-componentes`, `06-vista-despliegue`).
+4. **Uso uniforme:** Toda ficha diligenciada en [`02-fichas-tecnicas-diligenciadas.md`](./02-fichas-tecnicas-diligenciadas.md) reproduce los **14 campos** de esta plantilla sin omitir ni renombrar secciones.
 
 ---
 
