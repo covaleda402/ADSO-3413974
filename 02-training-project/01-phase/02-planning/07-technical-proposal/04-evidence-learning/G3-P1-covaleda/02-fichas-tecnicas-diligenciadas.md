@@ -20,6 +20,11 @@
 | **`FT-HW-02`** | Clúster de Base de Datos Relacional en Red Privada VPC + Repositorio de Respaldos (`DBaaS/S3`) | Hardware / Infraestructura | `Nodo 3` de `G2-P1/06-vista-despliegue`, `10 tablas 3FN`, backups `30 días` (`POL-DIS-01`) | `8` *(>= 6)* |
 
 > **Nota sobre `Nodo 1` (Dispositivos Clientes de G2):** Los teléfonos inteligentes de los visitantes (`PWA`) y las tabletas/computadores de mostrador con lector óptico en las cajas de los restaurantes (`POS`) son infraestructura preexistente propiedad de los usuarios finales y locatarios; por alcance de `G1`/`G2`, no se adquieren equipos de punto de venta, y sus requisitos de compatibilidad web se especifican en el Campo `08` de `FT-SW-01`.
+>
+> **Nota de Trazabilidad y Actualización Técnica (`G1` / `G2` → `G3`):**  
+> 1. **Numeración consolidada de RNF:** Estas fichas utilizan la numeración de [`G2-P1/01-ficha-interpretacion-plataforma.md`](../../../06-architecture/04-evidence-learning/G2-P1-covaleda/01-ficha-interpretacion-plataforma.md) (`RNF-05` Usabilidad, `RNF-06` Disponibilidad `08:00 a. m.–10:00 p. m.`, `RNF-07` Mantenibilidad, `RNF-08` Resiliencia código `8` car. y `bcrypt >= 12`), que reordenó y refinó los `RNF05..RNF10` preliminares de `G1-P1`.  
+> 2. **Regla `RN-01`:** `1` cupón activo por promoción cada `24 h` (`G1-P2/01`) y máximo `3` cupones activos simultáneos en billetera (`G1-P2/05`, `G2-P2/01`).  
+> 3. **Ajustes técnicos sobre `G2-P1`:** Se actualiza la accesibilidad de `WCAG 2.1 AA` a **`W3C WCAG 2.2 AA`**, la imagen caché de `Redis 7.0` a **`Redis <= 7.2.4 / Valkey (BSD-3-Clause)`** (`A4` Alerta #1), el S.O. objetivo a `Ubuntu 22.04/24.04 LTS` y el umbral de reinicio automático de contenedores Docker de `< 3 s` a **`<= 5 s`** (`FT-HW-01` #6) para contemplar arranque completo con *healthcheck*.
 
 ---
 
