@@ -84,6 +84,7 @@ Las especificaciones técnicas completas que rigen contractualmente esta oferta 
 - **Fichas Técnicas (`A1`, `A2`):** `4` fichas normalizadas sin marcas obligatorias ([`02-fichas-tecnicas-diligenciadas.md`](../G3-P1-covaleda/02-fichas-tecnicas-diligenciadas.md)): **`FT-SW-01`** (`8` métricas: `p95 <= 1,5 s`, `60` concurrentes `0 %` 5xx, `0` dobles canjes, `bcrypt >= 12`, `TLS 1.3`, `WCAG >= 90`, `120 min`, `10 tablas 3FN`), **`FT-SW-02`** (`7` métricas email/DNS), **`FT-HW-01`** (`8` métricas IaaS Prod+Staging) y **`FT-HW-02`** (`8` métricas PostgreSQL VPC+S3).
 - **Normatividad Legal (`A3`):** Cumplimiento verificable de **`Ley 1581 de 2012`** y **`Decreto 1074 de 2015`** (consentimiento opt-in y contrato de transmisión internacional art. `2.2.2.25.5.2`), **`Ley 23 de 1982` / `Ley 1450 de 2011 art. 28`**, **`Decisión Andina 351 de 1993`**, **`Ley 1273 de 2009`**, **`Ley 527 de 1999`** y estándares **`ISO/IEC 25010`**, **`ISO/IEC 27001:2022`** y **`W3C WCAG 2.2 AA`** ([`03-referente-tecnico-normatividad.md`](../G3-P1-covaleda/03-referente-tecnico-normatividad.md)).
 - **Licenciamiento (`A4`) y Parámetros de Capacidad (`A5`):** `9` componentes y `16` dependencias auditadas sin copyleft viral ([`04-dimensionamiento-licencias.md`](../G3-P1-covaleda/04-dimensionamiento-licencias.md)), y `8` parámetros técnicos (`250` usr / `60` conc. / `3` zonas / `~1,5 GB` DB Año 1 / `~70 GB/m` ancho de banda vs `4 TB` / `99,5 %` mensual / `<= 1,5 s` / `RPO <= 24 h`, `RTO <= 4 h`) ([`05-condiciones-tecnicas.md`](../G3-P1-covaleda/05-condiciones-tecnicas.md)).
+- **Trazabilidad de Evolución (`G1` / `G2-P1` → `G3`):** Se adopta la numeración consolidada de `RNF-01..10` de `G2-P1` (`RNF-05` Usabilidad, `RNF-06` Disponibilidad `08:00 a. m.–10:00 p. m.`, `RNF-08` Resiliencia `8` car.; `RN-01`: `1` cupón/promoción cada `24 h` con tope `3` activos en billetera) y se actualizan respecto a `G2-P1` la accesibilidad (`WCAG 2.1 AA → W3C WCAG 2.2 AA`), reinicio Docker (`< 3 s → <= 5 s` con healthcheck), S.O. (`Ubuntu 24.04 LTS`) y caché (`Redis 7.0 → Valkey / Redis <= 7.2.4 BSD-3`).
 
 ---
 
@@ -137,7 +138,7 @@ El presupuesto detallado con fórmulas vivas, separación de software/hardware, 
 | **Costo Base Total + Contingencia (Sin IVA)** | `$ 55.085.680` | `$ 89.687.040` |
 | **Margen Comercial Bruto (`20 % sobre Precio de Venta`: `Costo/(1-0,20) - Costo`)** | `$ 13.771.420` | `$ 22.421.760` |
 | **Precio de Venta Ofertado Antes de IVA** | **`$ 68.857.100`** | **`$ 112.108.800`** |
-| **IVA `19 %` (Aplicado al final sobre valor gravable con contingencia)** | `$ 13.082.849` | `$ 21.300.673` |
+| **IVA `19 %` (Aplicado al final sobre valor gravable con contingencia; 36m suma IVAs anuales redondeados `+$1 COP` vs `19 %` directo `$21.300.672`)** | `$ 13.082.849` | `$ 21.300.673` |
 | **TOTAL PRECIO OFERTADO AL CLIENTE (`IVA 19 % INCLUIDO`)** | **`$ 81.939.949`** | **`$ 133.409.473`** |
 | **Verificación Tope Año 1 Variante C (`$110.000.000 COP`)** | **`CUMPLE` (Holgura: `$28.060.051` = `25,5 %` debajo)** | — |
 

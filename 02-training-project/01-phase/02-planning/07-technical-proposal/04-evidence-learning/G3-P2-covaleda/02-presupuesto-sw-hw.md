@@ -6,7 +6,7 @@
 **Actividad:** Guía 3 · Producto 2 (`G3-P2-covaleda`) · Competencia `220501094` (RAP `593062` · Criterio `C2`)  
 **Archivo Principal (Hoja de Cálculo con Fórmulas Vivas):** [`02-presupuesto-sw-hw.xlsx`](./02-presupuesto-sw-hw.xlsx) *(4 pestañas verificadas sin errores)*  
 **Variante Aplicada:** **Variante C** (`250` usuarios, `60` concurrentes, `3` zonas, `99,5 %` mensual, Tope Año 1 `$110.000.000 COP`, TRM `$4.000 COP/USD`, IVA `19 %` al final)  
-**Fecha de elaboración:** `2026-12-01` · **Versión:** `1.0`
+**Fecha de elaboración:** `2026-12-01` *(revisión `.xlsx` `2026-12-02` · validación `v1.1` `2026-12-03`)* · **Versión:** `1.1` *(Invariancia numérica post-validación `B5`)*
 
 ---
 
@@ -25,7 +25,7 @@
 | **1** | **Talento Humano (`M1..M10`)** | `$ 29.925.000` | `59,24 %` | `$ 29.925.000` | Software | Nodos `1`, `2A`, `2B`, `3` y `4` |
 | **2** | **Licencias de Software y SaaS (`LIC-01..04`)** | `$ 1.820.680` | `3,60 %` | `$ 4.982.040` | Software | `Nodo 4` (Figma, GitHub, Resend, DNS) + `Nodo 2A` (`TLS`) |
 | **3** | **Hardware / Infraestructura Cloud Base (`HW-01/02`)** | `$ 3.916.800` | `7,75 %` | `$ 11.750.400` | **Hardware** | `Nodo 2A` (VPS Prod) + `Nodo 2B` (VPS Staging) |
-| **4** | **Nube DBaaS VPC, S3 y Operación (`HW-03/04` + `OP-01`)** | `$ 9.643.200` | `19,09 %` | `$ 28.929.600` | **Hardware** (`$3,16M`) + SW (`$6,48M`) | `Nodo 3` (PostgreSQL VPC + S3) + Operación `2A/2B/3` |
+| **4** | **Nube DBaaS VPC, S3 y Operación (`HW-03/04` + `OP-01`)** | `$ 9.643.200` | `19,09 %` | `$ 28.929.600` | **Hardware** (`$3,16M`) + SW (`$6,48M`) | `Nodo 3` (`HW-03/04`: PostgreSQL VPC + S3) + Operación `2A/2B/3` (`OP-01`, separados por Dominio abajo) |
 | **5** | **Capacitación y Soporte Inicial (`CAP-01` + Garantía 90d)** | `$ 800.000` | `1,58 %` | `$ 800.000` | Software | `Nodo 1` (Locatarios/Cajeros `3` zonas) + `2A` |
 | **6** | **Gastos Indirectos (`IND-01/02`)** | `$ 4.410.000` | `8,73 %` | `$ 8.730.000` | Software | Transversal proyecto (`3 m`) y operación (`36 m`) |
 | — | **SUBTOTAL COSTO BASE PROYECTO (`A1` / `36 m`)** | **`$ 50.515.680`** | **`100,0 %`** | **`$ 85.117.040`** | — | **SW Año 1:** `$43.435.680` (`86,0 %`) · **HW Año 1:** `$7.080.000` (`14,0 %`) |
@@ -60,8 +60,21 @@
 | **PRECIO TOTAL AL CLIENTE (IVA 19 % INCLUIDO)** | `Base Gravable + IVA 19 %` | **`$ 81.939.949`** | **`$ 133.409.473`** |
 | **Validación vs Tope Año 1 Variante C (`$110.000.000`)** | `Tope − Precio Año 1 c/IVA` | **`CUMPLE (Holgura: $ 28.060.051 / 25,5 % debajo)`** | — |
 
+> **Notas contables de exactitud:**  
+> - **Redondeo IVA a `36` meses (`+$1 COP`):** En la hoja `2_Detalle_SW_HW_Trazab`, los IVA de Año 2 y Año 3 (`$21.625.850 × 19 % = $4.108.911,50`) se redondean al peso en cada vigencia (`$4.108.912/año`), sumando `$21.300.673` frente a `$21.300.672` de aplicar `19 %` directo sobre el acumulado `36m` (`$112.108.800`).  
+> - **Separación Software / Hardware en Categoría 4:** Aunque la Categoría `4` agrupa Nube DBaaS/Storage (`HW-03/04`) y Operación (`OP-01`) conforme a la estructura sugerida, la Sección 3 del libro Excel los separa estrictamente vía `=SUMIFS` en **Hardware** (`$3.163.200/año`) y **Software** (`$6.480.000/año`), totalizando exactos `$7.080.000 HW` + `$43.435.680 SW` = `$50.515.680` en Año 1.
+
 ---
 
 ## 4. Trazabilidad del Flujo de Caja a `36` Meses
 
 La pestaña **`4_Flujo_36_Meses`** proyecta mes a mes (`Mes 1` a `Mes 36`) el egreso interno de costos + contingencia distribuido acorde con los hitos contractuales de `B6` (`30 %` Mes 1, `40 %` Mes 2, `30 %` Mes 3 para construcción inicial) y operación mensual continua (`$1.438.000/mes` + renovación dominio `.com` `$44.680` en Mes 1, Mes 13 y Mes 25), cerrando en **`$55.085.680` al Mes 12** y **`$89.687.040` al Mes 36** (`100 %` coincidente con `Subtotal + Contingencia`).
+
+---
+
+## 5. Control de Cambios y Reflejo de Validación `v1.1` (`B5` / `B7`)
+
+| Versión | Fecha | Ajuste Validado (`B5` / `B7`) | Efecto en Cifras del Libro `02-presupuesto-sw-hw.xlsx` | Impacto en Tope (`$110M`) |
+| :---: | :---: |---|---|---|---:|
+| **`v1.0`** | `2026-12-01` | Emisión base con `7` categorías, reserva `R1..R5` (`$4.570.000`), margen `20 % s/precio` e IVA `19 %` al final. | Total Año 1 = **`$81.939.949 COP` c/IVA** · Total `36m` = **`$133.409.473 COP` c/IVA**. | `$28.060.051` debajo |
+| **`v1.1`** | `2026-12-03` | **`AJ-01` (`ToR-09` CSV + `ANS-03 S2 <= 2 h` pico):** absorbido dentro de `T8` (`H=8 d`) y `OP-01` (`12 h/m`).<br>**`AJ-02` (`ANS-01` ventana `1 h` + mes vencido `OP-01` `Mes 4–12`):** mantiene `30/40/30 %` en desarrollo inicial.<br>**`AJ-03` (`SUG-01`):** nota de redondeo `+$1 COP` IVA `36m`.<br>**`RECH-01` (`SUG-04`):** pasarela `PSE/Nequi` y domicilios rechazados para Fase 1 (evita `+$15M–$20M`). | **`$0 COP` de variación neta** *(se confirma **100 % la invariancia numérica** del libro `.xlsx` en `$81.939.949 COP` Año 1 c/IVA y `$133.409.473 COP` a `36m`)*. | **`$0`** (`$28.060.051` debajo) |
